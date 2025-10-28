@@ -1,8 +1,9 @@
 import React from 'react';
 import { useI18n } from '../i18n';
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <footer className="bg-black/40 border-t border-white/10">
       <div className="mx-auto max-w-6xl px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -45,7 +46,12 @@ export default function Footer() {
           </div>
         </section>
       </div>
-      <div className="text-center text-white/50 text-sm py-6">© {new Date().getFullYear()} IFNI SUNSET</div>
+      <div className="text-center text-white/50 text-sm py-3">© {new Date().getFullYear()} IFNI SUNSET</div>
+      <nav className="text-center text-white/60 text-sm pb-6">
+        <Link to={`/${lang}/privacy`} className="hover:text-white">{t('legal.privacy.title')}</Link>
+        <span className="mx-2">•</span>
+        <Link to={`/${lang}/terms`} className="hover:text-white">{t('legal.terms.title')}</Link>
+      </nav>
     </footer>
   );
 }

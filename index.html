@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function() {
+        try {
+          var h = window.location.hash;
+          if (!h || h === '#' || h === '#/') {
+            var lang = 'en';
+            var base = window.location.origin + window.location.pathname;
+            window.location.replace(base + '#/' + lang + '/');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>IFNI SUNSET | Authentic Moroccan Guesthouse in Sidi Ifni</title>
     <meta name="description" content="Authentic Moroccan guesthouse in Sidi Ifni with sunset terrace dining, traditional cuisine, warm hospitality, and adventures from surfing to cultural tours." />
     <link rel="canonical" href="https://ifni-sunset-auberge.example/" />

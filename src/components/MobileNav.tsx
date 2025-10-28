@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { FaBars, FaTimes, FaHome, FaInfoCircle, FaBed, FaUtensils, FaRoute, FaImages, FaPhone } from 'react-icons/fa';
 import { useI18n } from '../i18n';
+import { useNavigate } from 'react-router-dom';
 
 export default function MobileNav({ bookingUrl }: { bookingUrl: string }) {
   const [open, setOpen] = useState(false);
   const { t, lang, setLang } = useI18n();
+  const navigate = useNavigate();
   const links = [
     { href: '#home', label: t('nav.home'), Icon: FaHome },
     { href: '#about', label: t('nav.about'), Icon: FaInfoCircle },
@@ -17,8 +19,8 @@ export default function MobileNav({ bookingUrl }: { bookingUrl: string }) {
 
   function closeAndGo(href: string) {
     setOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const section = href.replace('#', '');
+    navigate(`/${lang}/?section=${section}`);
   }
 
   return (

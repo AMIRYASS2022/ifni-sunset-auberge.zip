@@ -11,9 +11,11 @@ import Footer from '../components/Footer';
 import { ROOMS_CARDS } from '../content/rooms';
 import ContactForm from '../components/ContactForm';
 import { useI18n } from '../i18n';
+import { useLocation } from 'react-router-dom';
 
 export default function IndexPage({ bookingUrl }: { bookingUrl: string }) {
   const { t } = useI18n();
+  const location = useLocation();
   const amenityKeys = [
     'amenities.wifi',
     'amenities.parking',
@@ -22,11 +24,23 @@ export default function IndexPage({ bookingUrl }: { bookingUrl: string }) {
     'amenities.dining',
     'amenities.experiences',
   ];
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const section = params.get('section');
+    if (!section || section === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(section);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [location.search]);
+
   return (
     <div className="text-white">
       <Navbar bookingUrl={bookingUrl} />
       <MobileNav bookingUrl={bookingUrl} />
-      <div className="pt-14 md:pt-16">
+      <div className="pt-14 md:pt-16" id="home">
         <Hero bookingUrl={bookingUrl} fixedBackground />
         <main id="main-content">
           {/* About — full-width dark background */}

@@ -1,9 +1,11 @@
 import React from 'react';
 import { FaHome, FaInfoCircle, FaBed, FaUtensils, FaRoute, FaImages, FaPhone } from 'react-icons/fa';
 import { useI18n } from '../i18n';
+import { useNavigate } from 'react-router-dom';
 
 export default function Navbar({ bookingUrl }: { bookingUrl: string }) {
   const { t, lang, setLang } = useI18n();
+  const navigate = useNavigate();
   const links = [
     { href: '#home', label: t('nav.home'), Icon: FaHome },
     { href: '#about', label: t('nav.about'), Icon: FaInfoCircle },
@@ -14,6 +16,11 @@ export default function Navbar({ bookingUrl }: { bookingUrl: string }) {
     { href: '#contact', label: t('nav.contact'), Icon: FaPhone },
   ];
 
+  function go(href: string) {
+    const section = href.replace('#', '');
+    navigate(`/${lang}/?section=${section}`);
+  }
+
   return (
     <header className="hidden md:block fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur border-b border-white/10" aria-label="Main menu">
       <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between">
@@ -23,10 +30,10 @@ export default function Navbar({ bookingUrl }: { bookingUrl: string }) {
         </div>
          <nav className="flex items-center gap-4">
           {links.map(({ href, label, Icon }) => (
-            <a key={href} href={href} className="flex items-center gap-2 text-white/80 hover:text-white">
+            <button key={href} onClick={() => go(href)} className="flex items-center gap-2 text-white/80 hover:text-white">
               <Icon className="text-sunset-300" aria-hidden="true" />
               <span>{label}</span>
-            </a>
+            </button>
           ))}
           <a
             href={bookingUrl}
